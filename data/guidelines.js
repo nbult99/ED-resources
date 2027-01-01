@@ -17,11 +17,11 @@ window.ED_GUIDELINES = {
     url: "https://www.ahrq.gov/patient-safety/patients-families/engagingfamilies/strategy4/index.html"
   },
   "cdc-abx": {
-    society: "CDC",
-    title: "Outpatient Antibiotic Prescribing & Respiratory Illness Recommendations",
+    society: "ACP / CDC",
+    title: "Appropriate Antibiotic Use for Acute Respiratory Tract Infection in Adults",
     keyRec: "Avoid antibiotics for viral URI/acute bronchitis; treat confirmed GAS pharyngitis or bacterial sinusitis meeting persistent/severe/worsening criteria.",
-    citation: "Centers for Disease Control and Prevention (CDC). Outpatient Antibiotic Prescribing Recommendations (URI, Bronchitis, Rhinosinusitis, Pharyngitis).",
-    url: "https://www.cdc.gov/antibiotic-use/"
+    citation: "Harris AM, Hicks LA, Qaseem A; High Value Care Task Force of the ACP and the CDC. Appropriate Antibiotic Use for Acute Respiratory Tract Infection in Adults. Ann Intern Med. 2016;164(6):425–434.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/26785402/"
   },
   "ats-idsa-cap": {
     society: "ATS / IDSA",
@@ -42,7 +42,7 @@ window.ED_GUIDELINES = {
     title: "Diagnosis and Management of Acute Otitis Media Guideline (2013)",
     keyRec: "Prioritize pain control (acetaminophen/ibuprofen); prescribe antibiotics or 48–72 hr watchful waiting based on age and severity.",
     citation: "Lieberthal AS, Carroll AE, Chonmaitree T, et al. AAP Clinical Practice Guideline: The Diagnosis and Management of Acute Otitis Media. Pediatrics. 2013;131(3):e964–e999.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/23255740/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/23439909/"
   },
   "aao-hns-aoe": {
     society: "AAO-HNS",
@@ -69,8 +69,8 @@ window.ED_GUIDELINES = {
     society: "AAO-HNS",
     title: "Clinical Practice Guideline: Nosebleed / Epistaxis (2020)",
     keyRec: "Sustained lower-nose compression (10–15 min leaning forward), nasal moisturization, avoid nose blowing/straining, and do not stop anticoagulants unless advised.",
-    citation: "Tunkel DE, Anne S, Payne SC, et al. AAO-HNS Clinical Practice Guideline: Nosebleed (Epistaxis). Otolaryngol Head Neck Surg. 2020;162(1 Suppl):S1–S38.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/31910034/"
+    citation: "Tunkel DE, Anne S, Payne SC, et al. AAO-HNS Clinical Practice Guideline: Nosebleed (Epistaxis) Executive Summary. Otolaryngol Head Neck Surg. 2020;162(1):8–25.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31910122/"
   },
   "aao-conjunctivitis": {
     society: "AAO",
@@ -80,11 +80,18 @@ window.ED_GUIDELINES = {
     url: "https://pubmed.ncbi.nlm.nih.gov/30366797/"
   },
   "aao-ppp": {
+    society: "AAO / AAFP",
+    title: "Evaluation and Management of Corneal Abrasions",
+    keyRec: "Avoid eye patching and contact lenses in corneal abrasion; provide topical antibiotic prophylaxis, oral analgesics, and 24–48 hr eye doctor recheck.",
+    citation: "Wipperman JL, Dorsch JN. Evaluation and Management of Corneal Abrasions. Am Fam Physician. 2013;87(2):114–120.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/23317075/"
+  },
+  "aao-guidelines": {
     society: "AAO",
-    title: "AAO Preferred Practice Pattern & Ocular Trauma Guidelines",
-    keyRec: "Avoid eye patching and contact lenses in corneal abrasion; provide topical antibiotic prophylaxis, oral analgesics, and 24–48 hr ophthalmology recheck.",
-    citation: "American Academy of Ophthalmology (AAO). Preferred Practice Pattern Guidelines for Corneal & Ocular Surface Conditions.",
-    url: "https://www.aao.org/preferred-practice-pattern-guidelines"
+    title: "AAO Preferred Practice Pattern Guidelines Library",
+    keyRec: "Evidence-based American Academy of Ophthalmology clinical guidance for anterior segment, corneal, and ocular surface conditions.",
+    citation: "American Academy of Ophthalmology (AAO). Preferred Practice Pattern Guidelines.",
+    url: "https://www.aao.org/education/guidelines-browse"
   },
   "ada-dental-pain": {
     society: "ADA",
@@ -98,7 +105,7 @@ window.ED_GUIDELINES = {
     title: "2021 Guideline for the Evaluation and Diagnosis of Chest Pain",
     keyRec: "Low-risk acute chest pain (normal ECG, negative serial hs-cTn, low risk score) can be safely discharged without urgent cardiac testing; arrange outpatient follow-up.",
     citation: "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation. 2021;144(22):e368–e454.",
-    url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34709879/"
   },
   "acep-nste-acs": {
     society: "ACEP",
@@ -126,14 +133,14 @@ window.ED_GUIDELINES = {
     title: "Clinical Practice Guidelines: Infectious Diarrhea (2017)",
     keyRec: "Oral rehydration solution is first-line; avoid empiric antibiotics for uncomplicated viral gastroenteritis and avoid loperamide with fever or bloody stools.",
     citation: "Shane AL, Mody RK, Crump JA, et al. 2017 IDSA Clinical Practice Guidelines for the Diagnosis and Management of Infectious Diarrhea. Clin Infect Dis. 2017;65(12):e45–e80.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/29140473/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/29053792/"
   },
   "aga-acg-constipation": {
     society: "AGA / ACG",
     title: "Clinical Practice Guideline: Constipation Management (2023)",
     keyRec: "Strong recommendation for polyethylene glycol (PEG 3350, 17 g daily) and dietary fiber/hydration; senna is an effective short-term adjunct.",
     citation: "Chang L, Chey WD, Imdad A, et al. AGA–ACG Clinical Practice Guideline: Pharmacological Management of Chronic Idiopathic Constipation. Gastroenterology. 2023;164(7):1086–1106.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/37158763/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/37211380/"
   },
   "acg-gerd": {
     society: "ACG",
@@ -158,10 +165,10 @@ window.ED_GUIDELINES = {
   },
   "sages-biliary": {
     society: "SAGES",
-    title: "SAGES Clinical Guidelines for Biliary Tract & Gallbladder Disease",
+    title: "SAGES Guidelines for Clinical Application of Laparoscopic Biliary Tract Surgery",
     keyRec: "Biliary colic: low-fat diet, NSAID/analgesic relief, outpatient surgical referral, and strict return precautions for acute cholecystitis or cholangitis.",
-    citation: "Society of American Gastrointestinal and Endoscopic Surgeons (SAGES). Guidelines for the Clinical Application of Laparoscopic Biliary Tract Surgery.",
-    url: "https://www.sages.org/publications/guidelines/"
+    citation: "Overby DW, Apelgren KN, Richardson W, Fanelli R; SAGES. SAGES Guidelines for the Clinical Application of Laparoscopic Biliary Tract Surgery. Surg Endosc. 2010;24(10):2368–2386.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/20706739/"
   },
   "aga-diverticulitis": {
     society: "AGA",
@@ -175,21 +182,21 @@ window.ED_GUIDELINES = {
     title: "Clinical Practice Guidelines: Acute Uncomplicated Cystitis & Pyelonephritis",
     keyRec: "Complete targeted oral antibiotics (nitrofurantoin 5d or TMP-SMX 3d for cystitis; culture-guided therapy for pyelonephritis); limit phenazopyridine to ≤2 days.",
     citation: "Gupta K, Hooton TM, Naber KG, et al. IDSA/ESCMID International Clinical Practice Guidelines for the Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women. Clin Infect Dis. 2011;52(5):e103–e120.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/21408206/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/21292654/"
   },
   "aua-stones": {
     society: "AUA",
-    title: "AUA / Endourological Society Guideline: Management of Stones",
+    title: "AUA / Endourological Society Guideline: Surgical Management of Stones",
     keyRec: "High fluid intake (2–3 L/day), strain urine for stone analysis, NSAIDs first-line for renal colic, consider tamsulosin (MET) for distal stones ≤10 mm; fever is emergent.",
-    citation: "Assimos D, Krambeck A, Miller NL, et al. AUA/Endourological Society Guideline: Surgical Management of Stones. J Urol. 2016;196(4):1153–1160.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/27573427/"
+    citation: "Assimos D, Krambeck A, Miller NL, et al. Surgical Management of Stones: American Urological Association/Endourological Society Guideline, Part I. J Urol. 2016;196(4):1153–1160.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/27238616/"
   },
   "cdc-sti": {
     society: "CDC",
     title: "Sexually Transmitted Infections Treatment Guidelines (2021)",
     keyRec: "BV: metronidazole 500 mg BID x7d or gel x5d (CDC 2021 notes strict alcohol restriction is unnecessary); Yeast: fluconazole/topical azole; avoid douching/irritants.",
-    citation: "Centers for Disease Control and Prevention (CDC). Sexually Transmitted Infections Treatment Guidelines, 2021 (Bacterial Vaginosis & Vulvovaginal Candidiasis).",
-    url: "https://www.cdc.gov/std/treatment-guidelines/"
+    citation: "Workowski KA, Bachmann LH, Chan PA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep. 2021;70(4):1–187.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34292926/"
   },
   "acog-epl": {
     society: "ACOG",
@@ -224,21 +231,21 @@ window.ED_GUIDELINES = {
     title: "2020 Guideline for the Management of Gout",
     keyRec: "Treat acute flare with oral corticosteroids, colchicine, or NSAIDs; strongly recommend continuing established daily urate-lowering therapy (allopurinol/febuxostat) during flares.",
     citation: "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744–760.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/32391674/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/32391934/"
   },
   "aafp-laceration": {
     society: "AAFP",
     title: "Laceration Repair: Practical Approach & Suture Removal Timelines",
     keyRec: "Gentle washing after 24 hr, plain petroleum jelly (no ointment over Dermabond), and site-specific removal: Face 3–5d, Scalp/Trunk/Limbs 7–10d, Hands/Feet/Joints 10–14d.",
     citation: "Forsch RT, Little SH, Williams C. Laceration Repair: A Practical Approach (Suture Removal Timelines). Am Fam Physician. 2017;95(10):628–636.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/28514107/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28671402/"
   },
   "cdc-tetanus": {
-    society: "CDC",
-    title: "Pink Book Chapter 21: Tetanus Wound Management",
+    society: "CDC / ACIP",
+    title: "Prevention of Tetanus, Diphtheria, and Pertussis (ACIP Wound Prophylaxis)",
     keyRec: "Update tetanus booster (Tdap/Td) if ≥5 years since last dose for dirty/puncture wounds or ≥10 years for clean minor wounds.",
-    citation: "Centers for Disease Control and Prevention (CDC). Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book): Tetanus Wound Management.",
-    url: "https://www.cdc.gov/pinkbook/"
+    citation: "Liang JL, Tiwari T, Moro P, et al. Prevention of Pertussis, Tetanus, and Diphtheria with Vaccines in the United States: Recommendations of the ACIP (CDC). MMWR Recomm Rep. 2018;67(2):1–44.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/29702631/"
   },
   "idsa-ssti": {
     society: "IDSA",
@@ -311,11 +318,11 @@ window.ED_GUIDELINES = {
     url: "https://pubmed.ncbi.nlm.nih.gov/25349312/"
   },
   "cdc-hfmd": {
-    society: "CDC",
-    title: "Hand, Foot, and Mouth Disease (HFMD) Clinical Overview",
+    society: "AAFP",
+    title: "Hand-Foot-and-Mouth Disease: Rapid Evidence Review",
     keyRec: "Supportive hydration (cool fluids/popsicles), weight-based pain control, strict hand hygiene, and monitor wet diapers to prevent dehydration.",
-    citation: "Centers for Disease Control and Prevention (CDC). Hand, Foot, and Mouth Disease (HFMD) Clinical Overview & Care Guidance.",
-    url: "https://www.cdc.gov/hand-foot-mouth/"
+    citation: "Saguil A, Kane SF, Lauters R, Mercado MG. Hand-Foot-and-Mouth Disease: Rapid Evidence Review. Am Fam Physician. 2019;100(7):408–414.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31573162/"
   },
   "aap-febrile-seizure": {
     society: "AAP",
@@ -378,7 +385,7 @@ window.ED_INSTRUCTION_REFS = {
   "pink-eye-conjunctivitis": ["aao-conjunctivitis"],
   "scratched-eye-corneal-abrasion": ["aao-ppp", "acep-policies"],
   "toothache-dental-abscess": ["ada-dental-pain", "acep-policies"],
-  "subconjunctival-hemorrhage": ["aao-ppp", "acep-htn"],
+  "subconjunctival-hemorrhage": ["aao-guidelines", "acep-htn"],
 
   // 3. Heart, Chest & Fainting
   "chest-pain-low-risk": ["aha-acc-chest-pain", "acep-nste-acs"],

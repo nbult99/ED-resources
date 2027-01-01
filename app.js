@@ -11,7 +11,6 @@
 
   const STORAGE_KEYS = {
     FAVORITES: "ed_discharge_favorites_v2",
-    THEME: "ed_discharge_theme_v1",
     INCLUDE_TITLE: "ed_discharge_include_title_v1"
   };
 
@@ -50,10 +49,6 @@
   const referencesBtn = document.getElementById("referencesBtn");
   const favoritesFilterBtn = document.getElementById("favoritesFilterBtn");
   const favCountBadge = document.getElementById("favCountBadge");
-  const themeToggleBtn = document.getElementById("themeToggleBtn");
-  const themeIconSun = document.getElementById("themeIconSun");
-  const themeIconMoon = document.getElementById("themeIconMoon");
-  const themeLabel = document.getElementById("themeLabel");
 
   // Discharge Welcome DOM
   const dcWelcomeView = document.getElementById("dcWelcomeView");
@@ -928,19 +923,6 @@
     }
   }
 
-  function applyTheme(theme) {
-    const isDark = theme === "dark";
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    themeIconSun.classList.toggle("hidden", isDark);
-    themeIconMoon.classList.toggle("hidden", !isDark);
-    themeLabel.textContent = isDark ? "Light" : "Dark";
-    try {
-      localStorage.setItem(STORAGE_KEYS.THEME, theme);
-    } catch {
-      // Ignore
-    }
-  }
-
   function applyHashRoute() {
     const raw = (window.location?.hash || "").replace(/^#/, "");
     if (!raw || raw === "dc") {
@@ -1191,12 +1173,7 @@
     if (ok) showToast("Copied request text to clipboard");
   });
 
-  // Guidelines Modal & Theme
-  themeToggleBtn.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    applyTheme(current === "dark" ? "light" : "dark");
-  });
-
+  // Guidelines Modal
   referencesBtn.addEventListener("click", () => referencesModal.classList.remove("hidden"));
   closeReferencesBtn.addEventListener("click", () => referencesModal.classList.add("hidden"));
   referencesModal.addEventListener("click", (e) => {
@@ -1244,14 +1221,6 @@
   });
 
   // Init
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem(STORAGE_KEYS.THEME);
-    } catch {
-      return null;
-    }
-  })();
-  applyTheme(savedTheme || "light");
   renderReferencesModal();
   applyHashRoute();
 })();
