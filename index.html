@@ -3,172 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ED Discharge Library — Adult &amp; Pediatric Epic Copy-Paste Instructions</title>
-  <meta name="description" content="Searchable Emergency Medicine discharge instructions for 67 adult and pediatric conditions by system, with English and Spanish toggle for Epic copy-paste." />
+  <title>ED Discharge — Clinician Copy-Paste Library</title>
+  <meta name="description" content="Clean, fast Emergency Medicine discharge instruction library for 67 adult and pediatric presentations, with English & Spanish toggle and US society guidelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <button id="homeLogoBtn" class="brand-btn" type="button" aria-label="Return to welcome page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5v14M5 12h14"/>
           </svg>
-        </div>
-        <div>
-          <h1>ED Discharge Library</h1>
-          <p class="subtitle">Adult &amp; Pediatric plain-language instructions · English &amp; Español</p>
-        </div>
+        </span>
+        <span class="brand-name">ED Discharge</span>
+      </button>
+
+      <div id="headerSearchWrap" class="header-search-wrap hidden">
+        <svg class="header-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          id="headerSearchInput"
+          type="search"
+          placeholder="Jump to another condition..."
+          autocomplete="off"
+          aria-label="Search another discharge instruction"
+        />
+        <div id="headerSearchDropdown" class="header-search-dropdown hidden" role="listbox"></div>
       </div>
 
       <div class="topbar-actions">
-        <button id="referencesBtn" class="btn btn-ghost" type="button" title="View clinician guideline references">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="referencesBtn" class="nav-pill" type="button" title="View all 51 US society guidelines">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
-          <span>References</span>
+          <span>Guidelines</span>
         </button>
 
-        <button id="favoritesFilterBtn" class="btn btn-ghost" type="button" title="Show pinned favorites">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="favoritesFilterBtn" class="nav-pill" type="button" title="View pinned favorites">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
           <span>Pinned</span>
-          <span id="favCountBadge" class="pill-count">0</span>
+          <span id="favCountBadge" class="nav-count">0</span>
         </button>
 
-        <button id="themeToggleBtn" class="btn btn-ghost" type="button" title="Toggle night-shift dark mode" aria-label="Toggle dark mode">
-          <svg id="themeIconSun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="themeToggleBtn" class="nav-pill" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
             <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
             <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
           </svg>
-          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <span id="themeLabel">Night Shift</span>
+          <span id="themeLabel">Dark</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="search-panel" aria-label="Search and filter discharge instructions">
-      <div class="search-box-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ==================== WELCOME / BROWSE VIEW ==================== -->
+  <main id="welcomeView" class="page-container">
+    <section class="hero" aria-label="Welcome and search">
+      <div class="hero-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>67 Adult &amp; Pediatric Templates · English &amp; Español</span>
+      </div>
+      <h1 class="hero-title">Discharge instructions, ready when you are.</h1>
+      <p class="hero-subtitle">
+        Search any complaint or hover over an organ system below to browse plain-language instructions you can customize and copy straight into Epic.
+      </p>
+
+      <div class="hero-search-wrap">
+        <svg class="hero-search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
         <input
           id="searchInput"
           type="search"
-          placeholder="Search adult &amp; pediatric conditions in English or Spanish (e.g., chest pain, stitches, croup, RSV, MVC, fiebre)..."
+          placeholder="Search chest pain, stitches, kidney stone, RSV, MVC, fiebre..."
           autocomplete="off"
           aria-label="Search discharge instructions"
         />
-        <kbd class="kbd-hint" title="Press / to focus search">/</kbd>
         <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
+        <kbd class="kbd-hint" title="Press / to search">/</kbd>
       </div>
 
-      <nav id="systemTabs" class="system-tabs" aria-label="Filter by organ system"></nav>
+      <div class="friendly-note" role="note">
+        <span class="friendly-note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </span>
+        <p>
+          <strong>Built as a starting framework, not clinical guidance:</strong> These resources are intended as a general framework and should not impact clinical decision-making. Clinicians are encouraged to edit and tailor every instruction so it is accurate and specific to your patient.
+        </p>
+      </div>
     </section>
 
-    <div class="workspace">
-      <section class="list-column" aria-label="Discharge instruction list">
-        <div class="list-header">
-          <span id="resultsCount" class="results-count">Loading instructions...</span>
-          <span class="hint-text">Click a card to view, toggle Español, or edit</span>
-        </div>
-        <div id="instructionList" class="instruction-list"></div>
-      </section>
+    <!-- Search Results Panel (shown when typing in hero search or viewing Pinned only) -->
+    <section id="searchResultsSection" class="results-section hidden" aria-label="Filtered discharge instructions">
+      <div class="section-bar">
+        <h2 id="searchResultsTitle">Search Results</h2>
+        <button id="resetBrowseBtn" class="text-action-btn" type="button">Back to all systems</button>
+      </div>
+      <div id="searchResultsList" class="complaint-list"></div>
+    </section>
 
-      <aside class="preview-column" aria-label="Instruction preview and Epic copy pane">
-        <div id="previewPane" class="preview-card">
-          <div class="preview-header">
-            <div>
-              <span id="previewSystemBadge" class="system-badge">System</span>
-              <h2 id="previewTitle">Select an instruction</h2>
-              <p id="previewSubtitleEs" class="preview-subtitle-es hidden"></p>
-            </div>
-            <button id="previewPinBtn" class="icon-btn" type="button" title="Pin to favorites" aria-label="Pin to favorites">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-            </button>
+    <!-- Hover-to-Browse Organ Systems Explorer -->
+    <section id="systemsExplorer" class="explorer" aria-label="Browse by organ system">
+      <div class="explorer-sidebar">
+        <div class="explorer-col-label">Organ Systems &amp; Specialties</div>
+        <div class="explorer-hint">Hover or tap a system to preview</div>
+        <nav id="systemNavList" class="system-nav-list" aria-label="Organ systems"></nav>
+      </div>
+
+      <div class="explorer-content">
+        <div class="explorer-content-header">
+          <div>
+            <span id="hoveredSystemPill" class="mini-pill">System</span>
+            <h2 id="hoveredSystemTitle">Breathing, Cold &amp; ENT</h2>
+          </div>
+          <span id="hoveredSystemCount" class="count-label">10 conditions</span>
+        </div>
+        <div id="hoveredComplaintsList" class="complaint-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== INSTRUCTION DETAIL VIEW ==================== -->
+  <main id="detailView" class="page-container detail-container hidden" aria-label="Instruction editor and Epic copy">
+    <div class="detail-top-bar">
+      <button id="backToHomeBtn" class="back-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        <span>All Systems</span>
+      </button>
+
+      <div class="detail-meta-right">
+        <button id="previewPinBtn" class="nav-pill" type="button" title="Pin to favorites">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span id="previewPinLabel">Pin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <!-- Left: Compact sibling complaints in same system for fast switching -->
+      <aside class="detail-rail" aria-label="Other conditions in this system">
+        <div id="detailRailTitle" class="explorer-col-label">In this system</div>
+        <div id="detailSiblingList" class="sibling-list"></div>
+      </aside>
+
+      <!-- Main: Clean Robinhood-style editor card -->
+      <section class="editor-surface">
+        <div class="editor-head">
+          <span id="previewSystemBadge" class="mini-pill">System</span>
+          <h1 id="previewTitle" class="detail-title">Condition Title</h1>
+          <p id="previewSubtitleEs" class="detail-subtitle-es hidden"></p>
+        </div>
+
+        <div class="controls-row">
+          <div class="lang-toggle" role="group" aria-label="Language selection">
+            <button id="langEnBtn" class="lang-pill active" type="button" aria-pressed="true">English</button>
+            <button id="langEsBtn" class="lang-pill" type="button" aria-pressed="false">Español</button>
           </div>
 
-          <div class="lang-bar" role="group" aria-label="Select discharge instruction language">
-            <span class="lang-bar-label">Language:</span>
-            <div class="segmented-control">
-              <button id="langEnBtn" class="seg-btn active" type="button" aria-pressed="true">English</button>
-              <button id="langEsBtn" class="seg-btn" type="button" aria-pressed="false">Español</button>
-            </div>
-            <label class="include-title-toggle" title="Include the condition title at the top of copied text">
+          <div class="controls-right">
+            <label class="checkbox-pill" title="Include the condition title line at the top">
               <input id="includeTitleCheckbox" type="checkbox" />
               <span>Include title</span>
             </label>
+            <button id="resetTextBtn" class="text-action-btn hidden" type="button">Reset edits</button>
           </div>
+        </div>
 
-          <div class="editor-toolbar">
-            <span id="editorLabel" class="editor-label">Plain-language paragraph ready for Epic AVS (editable before copy)</span>
-            <button id="resetTextBtn" class="link-btn hidden" type="button">Reset edits</button>
+        <div class="editor-box-wrap">
+          <div id="editorLabel" class="editor-micro-label">
+            Editable plain-language text — tailor to your patient before pasting into Epic
           </div>
-
           <textarea
             id="previewTextarea"
             class="epic-textarea"
             spellcheck="true"
             aria-label="Editable discharge instruction text for Epic"
           ></textarea>
-
-          <div class="preview-actions">
-            <button id="copyEpicBtn" class="btn btn-primary btn-lg" type="button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span id="copyEpicBtnText">Copy for Epic (English)</span>
-            </button>
-            <button id="printBtn" class="btn btn-secondary" type="button" title="Print clean patient copy">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
-              </svg>
-              <span>Print</span>
-            </button>
-          </div>
-
-          <section id="previewRefsBox" class="preview-refs" aria-label="Clinician society guidelines and references">
-            <div class="preview-refs-header">
-              <span class="preview-refs-title">Society Guidelines &amp; References</span>
-              <span class="preview-refs-note">Clinician only · not copied</span>
-            </div>
-            <div id="previewRefsList" class="preview-refs-list"></div>
-          </section>
         </div>
-      </aside>
+
+        <div class="cta-row">
+          <button id="copyEpicBtn" class="btn-rh-primary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copyEpicBtnText">Copy for Epic (English)</span>
+          </button>
+          <button id="printBtn" class="btn-rh-secondary" type="button" title="Print clean patient copy">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span>Print</span>
+          </button>
+        </div>
+
+        <!-- Clickable Society Guidelines & References directly below the text box -->
+        <section id="previewRefsBox" class="refs-section" aria-label="American society guidelines and references">
+          <div class="refs-header">
+            <span class="refs-title">Society Guidelines &amp; References</span>
+            <span class="refs-tag">Clinician reference · not copied</span>
+          </div>
+          <div id="previewRefsList" class="refs-list"></div>
+        </section>
+
+        <p class="detail-disclaimer">
+          General framework only — does not replace clinical judgment. Please edit medications, dosing, and follow-up to fit your patient.
+        </p>
+      </section>
     </div>
   </main>
-
-  <footer class="footer">
-    <p>
-      <strong>Clinical Reference Only:</strong> Plain-language paragraphs follow ACEP &amp; AHRQ discharge planning best practices. Always review and tailor instructions to each patient's clinical presentation, allergies, weight-based dosing, and local follow-up pathways before placing in the EHR.
-    </p>
-  </footer>
 
   <!-- Clinician References Modal -->
   <div id="referencesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="referencesModalTitle">
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <h2 id="referencesModalTitle">Clinician Reference List</h2>
-          <p class="modal-subtitle">For provider verification only — not included in patient discharge text.</p>
+          <h2 id="referencesModalTitle">American Society Guidelines Directory</h2>
+          <p class="modal-subtitle">Provider verification only — never included in patient discharge text.</p>
         </div>
-        <button id="closeReferencesBtn" class="icon-btn" type="button" aria-label="Close references">&times;</button>
+        <button id="closeReferencesBtn" class="close-icon-btn" type="button" aria-label="Close references">&times;</button>
       </div>
       <ol id="referencesList" class="references-list"></ol>
     </div>
