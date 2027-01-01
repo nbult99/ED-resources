@@ -1,29 +1,30 @@
-# ED Discharge Instructions — Epic Copy-Paste Library
+# ED Discharge Instructions — Adult & Pediatric Epic Copy-Paste Library
 
-A fast, zero-dependency static web app for Emergency Medicine clinicians to search, customize, and copy plain-text discharge instructions directly into Epic (After Visit Summary / Discharge Instructions).
+A fast, zero-dependency static web app for Emergency Medicine clinicians to search, toggle between **English** and **Español**, customize, and copy plain-language discharge instructions directly into Epic (After Visit Summary / Discharge Instructions).
+
+**Live Site:** https://nbult99.github.io/ED-resources/
 
 ## Features
 
-- **Organized by Organ System:** Cardiovascular, Trauma & Ortho, Gastrointestinal, Wounds & Skin, Pulmonary & ENT, Neurology, GU & OB/GYN, and General & Allergy.
-- **Instant Search (`/` shortcut):** Matches presentation names, clinical abbreviations (e.g. `MVC`, `ACS`, `UTI`, `I&D`, `BPPV`), tags, and full instruction text.
-- **One-Click Copy for Epic:** Clean plain-text formatting with no HTML/Markdown artifacts, plus quick dropdowns (follow-up windows, suture removal timelines, packing plans) and inline editing before copying.
-- **Pinned Favorites & Night-Shift Dark Mode:** Saved automatically in the browser (`localStorage`).
-- **Clean Print Support:** Prints only the discharge instructions without UI chrome.
-
-## Publish to GitHub Pages
-
-1. Create a new repository on GitHub (e.g., `ED-resources`).
-2. Push this directory to your new repository:
-   ```bash
-   git remote add origin https://github.com/<your-username>/ED-resources.git
-   git push -u origin main
-   ```
-3. In your GitHub repo, go to **Settings → Pages**:
-   - Under **Build and deployment**, set **Source** to **Deploy from a branch** (`main` / `/ (root)`) — or **GitHub Actions** (uses `.github/workflows/pages.yml`).
-4. Your site will be live at `https://<your-username>.github.io/ED-resources/`.
+- **67 Adult & Pediatric Conditions Across 10 Sections:**
+  - Breathing, Cold & ENT (10)
+  - Eye & Dental (4)
+  - Heart, Chest & Fainting (5)
+  - Stomach & Digestive (8)
+  - Urinary & Women's Health (6)
+  - Back, Bones & Joints (10)
+  - Cuts, Stitches & Abscesses (5)
+  - Skin, Allergies & Burns (4)
+  - Head, Concussion & Dizziness (3)
+  - Pediatrics (12)
+- **Plain-Language Patient Framework:** Concise patient-friendly paragraphs following ACEP and AHRQ discharge planning best practices (home care, medications, follow-up timing, and return precautions).
+- **One-Click English / Español Toggle:** Click any instruction and toggle between English and Spanish for rapid bilingual Epic copy-paste.
+- **Instant Bilingual Search (`/` shortcut):** Matches English and Spanish titles, clinical abbreviations (`MVC`, `RSV`, `BPPV`, `UTI`, `I&D`, `PECARN`), tags, and body text.
+- **Clinician References Modal:** 27 evidence-based guidelines (ACEP, AHRQ, CDC, AAP, IDSA, AAO, AGA, AUA, ACR, ABA, PECARN) kept separate from patient copy text.
+- **Pinned Favorites, Night-Shift Dark Mode & Clean Print Support.**
 
 ## Adding or Editing Instructions
 
-All instructions live in [`data/instructions.js`](data/instructions.js). Add a new object to `window.ED_INSTRUCTIONS` with `id`, `title`, `system`, `tags`, `summary`, optional `quickOptions`, and `content`.
+All instructions and references live in [`data/instructions.js`](data/instructions.js). Each entry contains `id`, `title`, `titleEs`, `system`, `tags`, `summary`, `content` (English), and `contentEs` (Spanish).
 
 > **Disclaimer:** Clinical reference tool only. Always review and tailor discharge instructions to each individual patient prior to placing them in the EHR.

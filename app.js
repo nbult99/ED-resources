@@ -1,10 +1,12 @@
 (() => {
   const SYSTEMS = window.ED_SYSTEMS || [];
   const INSTRUCTIONS = window.ED_INSTRUCTIONS || [];
+  const REFERENCES = window.ED_REFERENCES || [];
 
   const STORAGE_KEYS = {
-    FAVORITES: "ed_discharge_favorites_v1",
-    THEME: "ed_discharge_theme_v1"
+    FAVORITES: "ed_discharge_favorites_v2",
+    THEME: "ed_discharge_theme_v1",
+    INCLUDE_TITLE: "ed_discharge_include_title_v1"
   };
 
   const state = {
@@ -13,7 +15,8 @@
     favoritesOnly: false,
     favorites: new Set(loadJson(STORAGE_KEYS.FAVORITES, [])),
     selectedId: INSTRUCTIONS[0]?.id || null,
-    selectedOptionIndex: {},
+    language: "en", // "en" | "es"
+    includeTitle: loadJson(STORAGE_KEYS.INCLUDE_TITLE, false),
     isEdited: false
   };
 
@@ -32,10 +35,12 @@
 
   const previewSystemBadge = document.getElementById("previewSystemBadge");
   const previewTitle = document.getElementById("previewTitle");
+  const previewSubtitleEs = document.getElementById("previewSubtitleEs");
   const previewPinBtn = document.getElementById("previewPinBtn");
-  const quickOptionWrap = document.getElementById("quickOptionWrap");
-  const quickOptionLabel = document.getElementById("quickOptionLabel");
-  const quickOptionSelect = document.getElementById("quickOptionSelect");
+  const langEnBtn = document.getElementById("langEnBtn");
+  const langEsBtn = document.getElementById("langEsBtn");
+  const includeTitleCheckbox = document.getElementById("includeTitleCheckbox");
+  const editorLabel = document.getElementById("editorLabel");
   const previewTextarea = document.getElementById("previewTextarea");
   const resetTextBtn = document.getElementById("resetTextBtn");
   const copyEpicBtn = document.getElementById("copyEpicBtn");
@@ -44,22 +49,27 @@
   const printContent = document.getElementById("printContent");
   const toastEl = document.getElementById("toast");
 
+  const referencesBtn = document.getElementById("referencesBtn");
+  const referencesModal = document.getElementById("referencesModal");
+  const closeReferencesBtn = document.getElementById("closeReferencesBtn");
+  const referencesList = document.getElementById("referencesList");
+
   let toastTimer = null;
 
   function loadJson(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
+      return raw !== null ? JSON.parse(raw) : fallback;
     } catch {
       return fallback;
     }
   }
 
-  function saveFavorites() {
+  function saveJson(key, value) {
     try {
-      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify([...state.favorites]));
+      localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignore storage quota / private mode issues
+      // Ignore storage quota / private mode errors
     }
   }
 
@@ -67,38 +77,45 @@
     return SYSTEMS.find((s) => s.id === systemId)?.label || systemId;
   }
 
-  function resolveInstructionText(item, optionIndex = 0) {
+  function getInstructionText(item, lang = state.language) {
     if (!item) return "";
-    let text = item.content;
-    if (item.quickOptions && item.quickOptions.choices?.length) {
-      const idx = Math.min(Math.max(optionIndex, 0), item.quickOptions.choices.length - 1);
-      const chosen = item.quickOptions.choices[idx];
-      text = text.split(item.quickOptions.placeholder).join(chosen);
-    }
-    return text.trim();
+    const isEs = lang === "es";
+    const body = (isEs && item.contentEs ? item.contentEs : item.content).trim();
+    if (!state.includeTitle) return body;
+    const heading = isEs && item.titleEs ? item.titleEs : item.title;
+    return `${heading}\n\n${body}`;
+  }
+
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
   function scoreMatch(item, query) {
     if (!query) return 1;
-    const q = query.toLowerCase().trim();
+    const q = normalizeText(query).trim();
     const tokens = q.split(/\s+/).filter(Boolean);
 
-    const title = item.title.toLowerCase();
-    const summary = item.summary.toLowerCase();
-    const tags = (item.tags || []).join(" ").toLowerCase();
-    const systemLabel = getSystemLabel(item.system).toLowerCase();
-    const body = item.content.toLowerCase();
+    const title = normalizeText(item.title);
+    const titleEs = normalizeText(item.titleEs);
+    const summary = normalizeText(item.summary);
+    const tags = normalizeText((item.tags || []).join(" "));
+    const systemLabel = normalizeText(getSystemLabel(item.system));
+    const body = normalizeText(item.content);
+    const bodyEs = normalizeText(item.contentEs);
 
-    const fullHaystack = `${title} ${tags} ${summary} ${systemLabel} ${body}`;
+    const fullHaystack = `${title} ${titleEs} ${tags} ${summary} ${systemLabel} ${body} ${bodyEs}`;
     for (const token of tokens) {
       if (!fullHaystack.includes(token)) return 0;
     }
 
     let score = 1;
-    if (title.includes(q)) score += 100;
+    if (title.includes(q) || titleEs.includes(q)) score += 100;
     if (tags.includes(q)) score += 60;
     for (const token of tokens) {
-      if (title.includes(token)) score += 25;
+      if (title.includes(token) || titleEs.includes(token)) score += 25;
       if (tags.includes(token)) score += 15;
       if (summary.includes(token)) score += 8;
       if (systemLabel.includes(token)) score += 6;
@@ -118,9 +135,7 @@
         return true;
       })
       .sort((a, b) => {
-        if (state.query) {
-          if (b.score !== a.score) return b.score - a.score;
-        }
+        if (state.query && b.score !== a.score) return b.score - a.score;
         const aFav = state.favorites.has(a.item.id) ? 1 : 0;
         const bFav = state.favorites.has(b.item.id) ? 1 : 0;
         if (bFav !== aFav) return bFav - aFav;
@@ -146,7 +161,7 @@
         return true;
       }
     } catch {
-      // Fall back to execCommand below
+      // Fallback below
     }
 
     const helper = document.createElement("textarea");
@@ -175,8 +190,16 @@
       state.favorites.add(id);
       showToast("Pinned to favorites");
     }
-    saveFavorites();
+    saveJson(STORAGE_KEYS.FAVORITES, [...state.favorites]);
     renderAll();
+  }
+
+  function setLanguage(lang) {
+    if (state.language === lang) return;
+    state.language = lang;
+    state.isEdited = false;
+    renderInstructionList();
+    renderPreview();
   }
 
   function renderSystemTabs() {
@@ -191,7 +214,8 @@
       const count = counts[sys.id] || 0;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `system-tab${state.activeSystem === sys.id ? " active" : ""}`;
+      const isPeds = sys.id === "pediatrics";
+      btn.className = `system-tab${isPeds ? " peds-tab" : ""}${state.activeSystem === sys.id ? " active" : ""}`;
       btn.dataset.system = sys.id;
       btn.innerHTML = `<span>${escapeHtml(sys.label)}</span><span class="tab-count">${count}</span>`;
       btn.addEventListener("click", () => {
@@ -216,16 +240,18 @@
       return;
     }
 
-    // Ensure selectedId stays valid if current selection is hidden and user hasn't explicitly picked another
     if (!items.some((i) => i.id === state.selectedId)) {
       state.selectedId = items[0].id;
       state.isEdited = false;
     }
 
+    const copyBtnLabel = state.language === "es" ? "Copy ES" : "Copy";
+
     instructionListEl.innerHTML = "";
     for (const item of items) {
       const isSelected = item.id === state.selectedId;
       const isPinned = state.favorites.has(item.id);
+      const isPeds = item.system === "pediatrics";
       const card = document.createElement("article");
       card.className = `card${isSelected ? " selected" : ""}`;
       card.tabIndex = 0;
@@ -235,17 +261,17 @@
       card.innerHTML = `
         <div class="card-top">
           <div class="card-title-group">
-            <span class="system-badge">${escapeHtml(getSystemLabel(item.system))}</span>
+            <span class="system-badge${isPeds ? " peds" : ""}">${escapeHtml(getSystemLabel(item.system))}</span>
             <h3>${escapeHtml(item.title)}</h3>
             <p class="card-summary">${escapeHtml(item.summary)}</p>
           </div>
           <div class="card-actions">
-            <button type="button" class="quick-copy-btn" title="Copy directly for Epic">
+            <button type="button" class="quick-copy-btn" title="Copy directly for Epic (${state.language.toUpperCase()})">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span>Copy</span>
+              <span>${copyBtnLabel}</span>
             </button>
             <button type="button" class="icon-btn${isPinned ? " pinned" : ""}" title="${isPinned ? "Unpin favorite" : "Pin favorite"}" aria-label="${isPinned ? "Unpin favorite" : "Pin favorite"}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -276,19 +302,18 @@
       const quickCopyBtn = card.querySelector(".quick-copy-btn");
       quickCopyBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
-        const optIdx = state.selectedOptionIndex[item.id] || 0;
         const textToCopy =
           item.id === state.selectedId && state.isEdited
             ? previewTextarea.value
-            : resolveInstructionText(item, optIdx);
+            : getInstructionText(item, state.language);
         const ok = await copyText(textToCopy);
         if (ok) {
           quickCopyBtn.classList.add("copied");
           quickCopyBtn.querySelector("span").textContent = "Copied!";
-          showToast(`Copied "${item.title}" for Epic`);
+          showToast(`Copied "${item.title}" (${state.language === "es" ? "Español" : "English"})`);
           setTimeout(() => {
             quickCopyBtn.classList.remove("copied");
-            quickCopyBtn.querySelector("span").textContent = "Copy";
+            quickCopyBtn.querySelector("span").textContent = state.language === "es" ? "Copy ES" : "Copy";
           }, 1400);
         }
       });
@@ -307,32 +332,42 @@
     const item = INSTRUCTIONS.find((i) => i.id === state.selectedId);
     if (!item) return;
 
+    const isEs = state.language === "es";
+    const isPeds = item.system === "pediatrics";
+
     previewSystemBadge.textContent = getSystemLabel(item.system);
+    previewSystemBadge.classList.toggle("peds", isPeds);
     previewTitle.textContent = item.title;
+
+    if (isEs && item.titleEs) {
+      previewSubtitleEs.textContent = item.titleEs;
+      previewSubtitleEs.classList.remove("hidden");
+    } else {
+      previewSubtitleEs.classList.add("hidden");
+    }
 
     const isPinned = state.favorites.has(item.id);
     previewPinBtn.classList.toggle("pinned", isPinned);
     previewPinBtn.title = isPinned ? "Unpin favorite" : "Pin favorite";
 
-    if (item.quickOptions && item.quickOptions.choices?.length) {
-      quickOptionWrap.classList.remove("hidden");
-      quickOptionLabel.textContent = item.quickOptions.label;
-      quickOptionSelect.innerHTML = "";
-      const savedIdx = state.selectedOptionIndex[item.id] || 0;
-      item.quickOptions.choices.forEach((choice, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = choice;
-        if (idx === savedIdx) opt.selected = true;
-        quickOptionSelect.appendChild(opt);
-      });
-    } else {
-      quickOptionWrap.classList.add("hidden");
-    }
+    // Language toggle visual state
+    langEnBtn.classList.toggle("active", !isEs);
+    langEnBtn.setAttribute("aria-pressed", String(!isEs));
+    langEsBtn.classList.toggle("active", isEs);
+    langEsBtn.classList.toggle("es", isEs);
+    langEsBtn.setAttribute("aria-pressed", String(isEs));
+
+    previewTextarea.classList.toggle("lang-es", isEs);
+    copyEpicBtn.classList.toggle("lang-es", isEs);
+    copyEpicBtnText.textContent = isEs ? "Copy for Epic (Español)" : "Copy for Epic (English)";
+    editorLabel.textContent = isEs
+      ? "Texto en español listo para Epic AVS (editable antes de copiar)"
+      : "Plain-language paragraph ready for Epic AVS (editable before copy)";
+
+    includeTitleCheckbox.checked = Boolean(state.includeTitle);
 
     if (!state.isEdited) {
-      const optIdx = state.selectedOptionIndex[item.id] || 0;
-      previewTextarea.value = resolveInstructionText(item, optIdx);
+      previewTextarea.value = getInstructionText(item, state.language);
       resetTextBtn.classList.add("hidden");
     }
 
@@ -343,6 +378,15 @@
     favCountBadge.textContent = String(state.favorites.size);
     favoritesFilterBtn.classList.toggle("active", state.favoritesOnly);
     clearSearchBtn.classList.toggle("hidden", state.query.length === 0);
+  }
+
+  function renderReferences() {
+    referencesList.innerHTML = "";
+    for (const ref of REFERENCES) {
+      const li = document.createElement("li");
+      li.textContent = ref;
+      referencesList.appendChild(li);
+    }
   }
 
   function renderAll() {
@@ -395,9 +439,12 @@
     if (state.selectedId) toggleFavorite(state.selectedId);
   });
 
-  quickOptionSelect.addEventListener("change", () => {
-    if (!state.selectedId) return;
-    state.selectedOptionIndex[state.selectedId] = Number(quickOptionSelect.value);
+  langEnBtn.addEventListener("click", () => setLanguage("en"));
+  langEsBtn.addEventListener("click", () => setLanguage("es"));
+
+  includeTitleCheckbox.addEventListener("change", () => {
+    state.includeTitle = includeTitleCheckbox.checked;
+    saveJson(STORAGE_KEYS.INCLUDE_TITLE, state.includeTitle);
     state.isEdited = false;
     renderPreview();
   });
@@ -417,13 +464,14 @@
   copyEpicBtn.addEventListener("click", async () => {
     const text = previewTextarea.value.trim();
     const ok = await copyText(text);
+    const isEs = state.language === "es";
     if (ok) {
       copyEpicBtn.classList.add("copied");
-      copyEpicBtnText.textContent = "Copied to Clipboard!";
-      showToast("Copied plain text — paste directly into Epic");
+      copyEpicBtnText.textContent = isEs ? "¡Copiado (Español)!" : "Copied to Clipboard!";
+      showToast(isEs ? "Texto en español copiado — pegar en Epic" : "Copied plain text — paste directly into Epic");
       setTimeout(() => {
         copyEpicBtn.classList.remove("copied");
-        copyEpicBtnText.textContent = "Copy for Epic";
+        copyEpicBtnText.textContent = state.language === "es" ? "Copy for Epic (Español)" : "Copy for Epic (English)";
       }, 1800);
     } else {
       showToast("Copy failed — select text manually and press Cmd/Ctrl+C");
@@ -440,8 +488,27 @@
     applyTheme(current === "dark" ? "light" : "dark");
   });
 
-  // Keyboard shortcuts: '/' focuses search, Escape clears search when focused
+  // References modal
+  referencesBtn.addEventListener("click", () => {
+    referencesModal.classList.remove("hidden");
+  });
+
+  closeReferencesBtn.addEventListener("click", () => {
+    referencesModal.classList.add("hidden");
+  });
+
+  referencesModal.addEventListener("click", (e) => {
+    if (e.target === referencesModal) {
+      referencesModal.classList.add("hidden");
+    }
+  });
+
+  // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !referencesModal.classList.contains("hidden")) {
+      referencesModal.classList.add("hidden");
+      return;
+    }
     const tag = document.activeElement?.tagName;
     if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
       e.preventDefault();
@@ -454,7 +521,7 @@
     }
   });
 
-  // Init theme
+  // Init
   const savedTheme = (() => {
     try {
       return localStorage.getItem(STORAGE_KEYS.THEME);
@@ -463,7 +530,6 @@
     }
   })();
   applyTheme(savedTheme || "light");
-
-  // Initial render
+  renderReferences();
   renderAll();
 })();
