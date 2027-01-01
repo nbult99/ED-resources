@@ -1,8 +1,8 @@
-# ED Discharge Instructions — Adult & Pediatric Epic Copy-Paste Library
+# MyEMShift — Emergency Medicine Discharge & Clinical Reference
 
 A fast, zero-dependency static web app for Emergency Medicine clinicians to search, toggle between **English** and **Español**, customize, and copy plain-language discharge instructions directly into Epic (After Visit Summary / Discharge Instructions).
 
-**Live Site:** https://nbult99.github.io/ED-resources/
+**Live Site:** https://myemshift.com
 
 ## Features
 
