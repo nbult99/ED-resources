@@ -1,7 +1,8 @@
 (() => {
   const SYSTEMS = window.ED_SYSTEMS || [];
   const INSTRUCTIONS = window.ED_INSTRUCTIONS || [];
-  const REFERENCES = window.ED_REFERENCES || [];
+  const GUIDELINES = window.ED_GUIDELINES || {};
+  const INSTRUCTION_REFS = window.ED_INSTRUCTION_REFS || {};
 
   const STORAGE_KEYS = {
     FAVORITES: "ed_discharge_favorites_v2",
@@ -46,6 +47,8 @@
   const copyEpicBtn = document.getElementById("copyEpicBtn");
   const copyEpicBtnText = document.getElementById("copyEpicBtnText");
   const printBtn = document.getElementById("printBtn");
+  const previewRefsBox = document.getElementById("previewRefsBox");
+  const previewRefsList = document.getElementById("previewRefsList");
   const printContent = document.getElementById("printContent");
   const toastEl = document.getElementById("toast");
 
@@ -371,7 +374,39 @@
       resetTextBtn.classList.add("hidden");
     }
 
+    renderPreviewReferences(item.id);
     printContent.textContent = previewTextarea.value;
+  }
+
+  function renderPreviewReferences(instructionId) {
+    const refIds = INSTRUCTION_REFS[instructionId] || [];
+    const resolved = refIds.map((id) => GUIDELINES[id]).filter(Boolean);
+
+    if (resolved.length === 0) {
+      previewRefsBox.classList.add("hidden");
+      return;
+    }
+
+    previewRefsBox.classList.remove("hidden");
+    previewRefsList.innerHTML = "";
+    for (const ref of resolved) {
+      const a = document.createElement("a");
+      a.className = "ref-link-item";
+      a.href = ref.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = ref.citation;
+      a.innerHTML = `
+        <span class="ref-society-badge">${escapeHtml(ref.society)}</span>
+        <span class="ref-link-text">${escapeHtml(ref.title)}</span>
+        <svg class="ref-ext-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      `;
+      previewRefsList.appendChild(a);
+    }
   }
 
   function renderHeaderState() {
@@ -382,9 +417,9 @@
 
   function renderReferences() {
     referencesList.innerHTML = "";
-    for (const ref of REFERENCES) {
+    for (const ref of Object.values(GUIDELINES)) {
       const li = document.createElement("li");
-      li.textContent = ref;
+      li.innerHTML = `<strong>[${escapeHtml(ref.society)}]</strong> ${escapeHtml(ref.citation)} <a class="modal-ref-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">View guideline ↗</a>`;
       referencesList.appendChild(li);
     }
   }

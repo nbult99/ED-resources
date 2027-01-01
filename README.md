@@ -20,7 +20,8 @@ A fast, zero-dependency static web app for Emergency Medicine clinicians to sear
 - **Plain-Language Patient Framework:** Concise patient-friendly paragraphs following ACEP and AHRQ discharge planning best practices (home care, medications, follow-up timing, and return precautions).
 - **One-Click English / Español Toggle:** Click any instruction and toggle between English and Spanish for rapid bilingual Epic copy-paste.
 - **Instant Bilingual Search (`/` shortcut):** Matches English and Spanish titles, clinical abbreviations (`MVC`, `RSV`, `BPPV`, `UTI`, `I&D`, `PECARN`), tags, and body text.
-- **Clinician References Modal:** 27 evidence-based guidelines (ACEP, AHRQ, CDC, AAP, IDSA, AAO, AGA, AUA, ACR, ABA, PECARN) kept separate from patient copy text.
+- **Per-Condition American Society Reference Links:** Directly below the editable text box, clinicians can click straight through to the verified US medical society guideline (ACEP, AHA/ACC, AAP, IDSA, ATS, NHLBI/NAEPP, AAO-HNS, AAO, ADA, AGA, ACG, ASCRS, SAGES, AUA, ACOG, ACP, ACR, AAOS, AAFP, AAD, AAAAI/ACAAI, ABA, SAEM GRACE-3, NASPGHAN, PECARN, CDC, AHRQ) — kept separate from patient copy text.
+- **Full Clinician References Modal:** Click **References** in the top bar for the complete clickable directory of all 35+ verified American society guidelines.
 - **Pinned Favorites, Night-Shift Dark Mode & Clean Print Support.**
 
 ## Adding or Editing Instructions
